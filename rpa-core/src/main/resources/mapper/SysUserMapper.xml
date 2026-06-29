@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.rpacore.mapper.SysUserMapper">
+
+<!--    <select id="countUsersByRoleCodes" resultType="java.util.HashMap">-->
+<!--        SELECT-->
+<!--        role_name AS roleCode,-->
+<!--        COUNT(*) AS count-->
+<!--        FROM sys_user-->
+<!--        WHERE role_name IN-->
+<!--        <foreach collection="roleCodes" item="code" open="(" separator="," close=")">-->
+<!--            #{code}-->
+<!--        </foreach>-->
+<!--        GROUP BY role_name-->
+<!--    </select>-->
+
+</mapper>

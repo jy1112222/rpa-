@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.rpacore.mapper.ProcessMapper">
+    <!--若用户想删除该流程先检查该流程是否被绑定中-->
+    <select id="countProcess" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM task t left join process p on p.process_code = t.process_code
+        WHERE p.id = #{id}
+    </select>
+    <!--删除该流程下绑定的步骤-->
+    <delete id="deleteProcessSteps">
+            DELETE FROM process_step
+            WHERE process_code = #{processCode}
+    </delete>
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.rpacore.mapper.RobotMapper">
+<!--统计机器人在工作中数-->
+    <select id="countWorkingRobots" resultType="java.lang.Integer">
+        SELECT COUNT(DISTINCT r.id)
+        FROM robot r
+                 INNER JOIN task t ON r.robot_code = t.robot_code AND t.status = 1
+    </select>
+<!--若用户想删除该机器人先检查该机器人是否在工作中-->
+    <select id="countExecutingTasksByRobotCode" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM task t left join robot r on t.robot_code = r.robot_code
+        WHERE r.id = #{id}
+    </select>
+
+</mapper>

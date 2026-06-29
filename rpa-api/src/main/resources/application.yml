@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: sys_rpa
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/sys_rpa?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&allowPublicKeyRetrieval=true&useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&allowMultiQueries=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 123456
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # ?????SQL
+  global-config:
+    db-config:
+      logic-delete-field: deleted  # ?????????
+      id-type: auto
+
+jwt:
+  secret: mySecretKeyMustBeAtLeast256BitsLongForHS256Algorithm!!!
+  expiration: 86400
+
+coze:
+  api:
+    url: https://api.coze.cn/v1/workflow/run
+    workflow-id: 7617662010730233875
+    token: pat_zEhW7OJO88IRkvFxmp7833UqeJtgt4LHhYEdm4BP9GzEgzObWG4IpWPwK2zl7nfi
+    timeout: 30000
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1/system
+
+
+

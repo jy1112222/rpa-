@@ -1,0 +1,32 @@
+# 编译输出
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE
+.idea/
+*.iml
+*.iws
+.ipr
+.settings
+.classpath
+.project
+.factorypath
+.springBeans
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+log/
+
+# 系统
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# 环境配置
+application-local.yml
+application-dev.yml
+application-prod.yml
